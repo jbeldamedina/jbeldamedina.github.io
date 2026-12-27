@@ -27,11 +27,14 @@ header{position:sticky;top:0;z-index:9;background:#071226;color:#eef4fb;display:
 header>a{font:600 17px Sora,sans-serif;color:#eef4fb;text-decoration:none;white-space:nowrap;margin-right:auto}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{color:#b4c3d8;text-decoration:none;font-size:15px;padding:11px 8px;flex:none}nav a:hover{color:#3fe0d0}
 #mode{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #23385c;background:none;color:#eef4fb;cursor:pointer;display:grid;place-items:center}
-@media(max-width:940px){header{flex-wrap:wrap;height:auto;padding-top:6px;gap:0 12px}nav{order:3;width:100%;margin:0 -9px}html{scroll-padding-top:112px}}
+@media(max-width:940px){header{position:static;flex-wrap:wrap;height:auto;padding:6px max(12px,2vw) 8px;gap:0 12px}header>a{padding-left:8px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:visible}nav a{padding:0;min-height:44px;display:grid;place-items:center;text-align:center;font-size:clamp(13px,3.75vw,16px)}html{scroll-padding-top:0}}
+#up{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 17px 0 13px;border-radius:23px;border:2px solid #071226;background:#3fe0d0;color:#04201f;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;box-shadow:0 4px 16px #0006;transition:opacity .2s}#up.off{opacity:0;visibility:hidden}
 </style>
 <header><a href="#top">Jose Belda-Medina</a>
 <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#dl2">DL2 group</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
 <button id="mode" aria-label="Switch between dark and light mode" title="Dark or light mode"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
+
+<a id="up" class="off" href="#top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 15V3M3.5 8.500 9 3l5.500 5.500"/></svg>Back to top</a>
 
 <style>
 #top{background:radial-gradient(circle at 76% 48%,#12466a 0,#0b2748 30%,#071226 62%);color:#eef4fb;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;padding-block:24px;min-height:min(680px,calc(100vh - 64px))}
@@ -290,6 +293,9 @@ $('team').innerHTML=[[10,'Internal members'],[18,'External members'],[12,'Assist
 
 /* Pre-enrolment lines change by themselves after the deadline */
 {const d=new Date(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;document.querySelectorAll('[data-until]').forEach(e=>{if(t>e.dataset.until)e.textContent='Pre-enrolment for this edition has closed'})}
+
+/* Back to top: shown once the first screen is out of view */
+const upIO=new IntersectionObserver(e=>$('up').classList.toggle('off',e[0].isIntersecting));upIO.observe($('top'));
 
 /* Menu links scroll without adding #section to the address, and the page always opens at the photo */
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=$(l.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.id==='top'?scrollTo(0,0):t.scrollIntoView();t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true})});
